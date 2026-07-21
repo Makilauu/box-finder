@@ -42,3 +42,5 @@ Thumbs.db
 /build_prev
 CLAUDE.md
 /.claude
+# nginx vhost = production infra (server paths, TLS cert paths, DNS) — not for the public repo
+/deploy
