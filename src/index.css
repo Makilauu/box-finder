@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #17222E;
+  /* Concrete operational deck with a faint measured grid */
+  background-color: #E6E9ED;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(23, 34, 46, 0.035) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(23, 34, 46, 0.035) 0 1px, transparent 1px 32px);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Mono numerals align vertically wherever used */
+.tnum {
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---- Load Deck motion ---- */
+/* Gauges/bars "load" from 0 → target */
+@keyframes ld-load-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Fill-cube / vertical fills rise from the floor */
+@keyframes ld-rise-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ld-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Legacy transition classes (kept for existing fade usage) */
+.fade-enter { opacity: 0; transform: translateY(20px); }
+.fade-enter-active { opacity: 1; transform: translateY(0); transition: opacity 300ms, transform 300ms; }
+.fade-exit { opacity: 1; transform: translateY(0); }
+.fade-exit-active { opacity: 0; transform: translateY(-20px); transition: opacity 300ms, transform 300ms; }
+
+/* Custom scrollbar — Load Deck */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #DCE2E9; }
+::-webkit-scrollbar-thumb { background: #17222E; border: 2px solid #DCE2E9; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #103A63; }
+
+/* Respect reduced motion: render everything at its final state, no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
