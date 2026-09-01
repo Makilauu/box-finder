@@ -100,6 +100,15 @@ The application calculates space utilization as follows:
 - `packagingCalculator.ts`: Core algorithms for calculating optimal packaging solutions
 - `database.ts`: Database management service (using localStorage)
 
+## Author
+
+Built by Killian Borowiec, a supply chain manager who codes his own tools.
+Box Finder is one of eight projects presented on
+[killian.borowiec.ch](https://killian.borowiec.ch/), alongside customs
+documentation, workshop reporting and packaging tools.
+
+Live version: [boxfinder.borowiec.ch](https://boxfinder.borowiec.ch)
+
 ## License
 
 Released under the [MIT License](LICENSE) — © 2026 Killian Borowiec.
