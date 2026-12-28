@@ -1,0 +1,62 @@
+/* Below the header: the main buttons are at the bottom, and the fields and prices one goes on with are in between. */
+.toasts {
+  position: fixed;
+  top: 92px;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px; /* on a phone, as wide as the white frames */
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 640px;
+  padding: 8px 4px 8px 18px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  border-radius: var(--radius);
+  pointer-events: auto;
+}
+
+/* A phone has room for one, the last. The one before comes back when it leaves. */
+@media (max-width: 720px) {
+  .toasts {
+    top: 68px;
+  }
+
+  .toast:not(:last-child) {
+    display: none;
+  }
+}
+
+.toast span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+}
+
+.toast .close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  margin-left: -8px;
+}

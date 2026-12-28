@@ -1,0 +1,84 @@
+.import {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.file span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 700;
+  cursor: pointer;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.file span:hover {
+  background: var(--field);
+}
+
+.file input:focus-visible + span {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+.paste {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paste textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  tab-size: 12;
+  white-space: pre;
+  resize: vertical;
+  background: var(--field);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+
+.trouble:empty {
+  display: none;
+}
+
+.trouble,
+.count {
+  font-weight: 700;
+}
+
+.lines {
+  max-height: 34vh;
+  overflow-y: auto;
+  border-block: var(--hairline);
+}
+
+.lines li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.lines li + li {
+  border-top: var(--hairline);
+}
+
+.lines li[data-refused] {
+  padding-inline: 8px;
+  background: var(--field);
+}
+
+@media (max-width: 720px) {
+  .lines li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

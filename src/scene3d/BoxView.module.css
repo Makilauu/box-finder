@@ -1,0 +1,47 @@
+.view {
+  position: relative;
+  min-height: 320px;
+}
+
+.drawing,
+.behind {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.behind {
+  visibility: hidden;
+}
+
+.note {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 6px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The drawing stands above the sentence. */
+.note + .drawing {
+  height: calc(100% - 44px);
+}
+
+.buttons {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+@media print {
+  .view > * {
+    display: none;
+  }
+
+  .view > .behind,
+  .view > .drawing {
+    display: block;
+    visibility: visible;
+  }
+}

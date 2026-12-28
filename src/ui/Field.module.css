@@ -1,0 +1,59 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.label {
+  font-size: 16px;
+}
+
+.inline .label {
+  font-size: inherit;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  font-weight: 600;
+  background: var(--field);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+
+.inline .input {
+  width: auto;
+}
+
+.input::placeholder {
+  color: rgb(26 34 53 / 62%);
+  font-weight: 500;
+}
+
+.input[aria-invalid='true'] {
+  background: var(--paper);
+  border: 3px dashed var(--ink);
+  border-radius: 3px;
+}
+
+.select {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.said {
+  flex-basis: 100%;
+  font-size: 16px;
+  font-weight: 700;
+}

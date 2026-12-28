@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Box Finder</title>
+  <rect width="64" height="64" rx="12" fill="#cda577"/>
+  <g stroke="#1a2235" stroke-width="3.6" stroke-linejoin="round">
+    <path fill="#f1e3ce" d="M32 9.5 52 21 32 32.5 12 21z"/>
+    <path fill="#1a2235" d="M12 21v23l20 11.5v-23z"/>
+    <path fill="#fff" d="M52 21v23L32 55.5v-23z"/>
+  </g>
+</svg>

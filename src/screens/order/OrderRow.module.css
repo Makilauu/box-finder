@@ -1,0 +1,247 @@
+/* With a hundred products, the browser skips the rows out of sight: typing stays fluid. */
+.row {
+  border-bottom: var(--hairline);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 57px;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.fields,
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 217fr) repeat(4, minmax(0, 70fr)) minmax(0, 99fr) 44px;
+  gap: 0 10px;
+  align-items: center;
+  padding: 6px 14px 6px 18px;
+}
+
+/* The product as a whole takes the focus when one opens it: marked inside, the row cuts what sticks out. */
+.fields:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* The words above the columns: each field says its own name to screen readers. */
+.columns {
+  padding-block: 8px 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.columns > :not(:first-child) {
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.grow {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.grow::after {
+  visibility: hidden;
+  content: attr(data-text) ' ';
+}
+
+.grow::after,
+.grow > textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 4px;
+  font: inherit;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.grow > textarea {
+  width: 100%;
+  height: 100%;
+  margin-inline: -4px;
+  overflow: hidden;
+  resize: none;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+
+.grow > textarea:hover {
+  background: var(--field);
+}
+
+.grow > textarea::placeholder {
+  color: rgb(26 34 53 / 62%);
+  font-weight: 500;
+}
+
+.number .word {
+  display: none;
+}
+
+.number input {
+  padding-inline: 6px;
+  font-size: 19px;
+  text-align: center;
+}
+
+.number input.narrow {
+  padding-inline: 2px;
+  font-stretch: 75%;
+}
+
+.upright,
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border-radius: 4px;
+}
+
+.upright {
+  justify-self: center;
+  width: 52px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+.upright:hover {
+  background: var(--field);
+}
+
+.upright[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.remove {
+  width: 44px;
+  border: 0;
+}
+
+.remove:hover {
+  background: var(--field);
+}
+
+.upright .word,
+.remove .word {
+  display: none;
+}
+
+.problem {
+  /* Above the bar of the phones, when it is brought into sight. */
+  scroll-margin-block: 12px 96px;
+  padding: 0 18px 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 0 4px 14px;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.about {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.about strong {
+  font-weight: 700;
+}
+
+.quantity {
+  flex: none;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 720px) {
+  .fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 6px 14px 12px;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    font-size: inherit;
+  }
+
+  .number .word {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .number input {
+    font-size: 18px;
+  }
+
+  .upright,
+  .remove {
+    grid-column: span 2;
+    gap: 8px;
+    justify-self: stretch;
+    width: auto;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
+    border: 2px solid var(--ink);
+  }
+
+  .upright .word,
+  .remove .word {
+    display: inline;
+  }
+
+  .problem {
+    padding-inline: 14px;
+  }
+}
+
+/* The narrowest phones: "Longueur" and "Largeur" side by side. */
+@media (max-width: 360px) {
+  .number .word {
+    font-size: 14px;
+    font-stretch: 85%;
+  }
+}

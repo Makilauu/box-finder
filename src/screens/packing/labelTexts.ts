@@ -1,0 +1,38 @@
+import { texts } from '../../i18n/language.tsx';
+
+export const labelTexts = texts(
+  {
+    title: 'Label',
+    lead: 'To stick on the box: what is inside, how it lies, and a code that opens the packing steps.',
+    none: 'Find a box first, then come back here to print its label.',
+    which: 'Label for',
+    one: (n: number, of: number): string => `Box ${n} of ${of}`,
+    many: (from: number, to: number, of: number): string => `Boxes ${from} to ${to} of ${of}`,
+    reference: 'Your reference',
+    copies: (boxes: string) => `This label goes on ${boxes}: choose that many copies when you print.`,
+    print: 'Print',
+    back: 'Back to packing',
+    paper: 'Made for A5. On A4, print two per sheet.',
+    scan: 'Scan to pack step by step',
+    product: 'Product',
+    items: 'Items',
+    how: 'How it lies',
+  },
+  {
+    title: 'Étiquette',
+    lead: 'À coller sur la boîte\u00a0: ce qu’elle contient, comment c’est posé, et un code qui ouvre les étapes.',
+    none: 'Cherchez d’abord une boîte, puis revenez ici pour imprimer son étiquette.',
+    which: 'Étiquette pour',
+    one: (n: number, of: number): string => `Boîte ${n} sur ${of}`,
+    many: (from: number, to: number, of: number): string => `Boîtes ${from} à ${to} sur ${of}`,
+    reference: 'Votre référence',
+    copies: (boxes: string) => `Cette étiquette va sur ${boxes}\u00a0: choisissez ce nombre de copies à l’impression.`,
+    print: 'Imprimer',
+    back: 'Retour à l’emballage',
+    paper: 'Prévue pour du papier A5. Sur A4, imprimez-en deux par feuille.',
+    scan: 'Scannez pour emballer pas à pas',
+    product: 'Produit',
+    items: 'Quantité',
+    how: 'Sens de pose',
+  },
+);

@@ -1,0 +1,32 @@
+.room {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* As large as the width allows, but never more than a quarter of the height
+   of the window: what comes under a title matters more than the title. */
+.mark {
+  margin: 0;
+  font-size: var(--min); /* before Safari 16, Chrome 105 and Firefox 110 */
+  font-weight: 800;
+  font-stretch: 66%;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+@supports (width: 1cqi) {
+  .mark {
+    font-size: clamp(var(--min), min(calc(100cqi / var(--ems)), 24vh), var(--max));
+  }
+}
+
+.mark[data-deep] {
+  padding-bottom: 0.1em;
+}
+
+.part {
+  white-space: nowrap;
+}

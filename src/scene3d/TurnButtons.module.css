@@ -1,0 +1,29 @@
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.pair {
+  display: flex;
+}
+
+.pair button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  /* Over the picture: opaque, or a dark item behind them would hide their drawings. */
+  background: var(--kraft);
+  border: var(--rule);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.pair button + button {
+  margin-left: -3px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.pair button:hover {
+  background: var(--flap-light);
+}

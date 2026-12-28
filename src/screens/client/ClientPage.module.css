@@ -1,0 +1,362 @@
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  padding: 40px var(--pad) 32px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead {
+  font-size: 28px;
+  font-weight: 700;
+  font-stretch: 84%;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 20px;
+}
+
+.cards[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A single box: the drawing beside the text, not a card lost on the left. */
+.cards[data-count='1'] .card {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: 12px 36px;
+  align-items: center;
+}
+
+.cards[data-count='1'] .drawing {
+  grid-row: 1 / 3;
+}
+
+.cards[data-count='1'] .choose {
+  margin-top: 0;
+}
+
+.cards[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 520px));
+}
+
+/* A taller drawing would push the prices out of sight. */
+.cards:not([data-count='1']) .drawing svg {
+  max-height: 180px;
+}
+
+/* A box of version 1 without its size has no drawing: the words take the whole card. */
+.facts:only-child {
+  grid-column: 1 / -1;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 22px 22px;
+  background: var(--paper);
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.card[data-chosen] {
+  outline: 6px solid var(--ink);
+}
+
+.facts {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.summary {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.price {
+  margin-top: 6px;
+  padding-top: 12px;
+  font-size: 19px;
+  border-top: var(--hairline);
+}
+
+.price strong {
+  font-size: 32px;
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 1.1;
+}
+
+.price span {
+  display: block;
+}
+
+.see {
+  align-self: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.small {
+  font-size: 16px;
+}
+
+.choose {
+  margin-top: 12px;
+}
+
+.choose span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.choose span:hover {
+  background: var(--field);
+}
+
+.choose input:checked + span {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.choose input:focus-visible + span {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+.choose input:disabled + span {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.products details {
+  padding: 0 18px;
+}
+
+.products summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.products summary::-webkit-details-marker {
+  display: none;
+}
+
+.products summary::before {
+  flex: none;
+  width: 0;
+  height: 0;
+  content: '';
+  border-block: 7px solid transparent;
+  border-left: 11px solid var(--ink);
+}
+
+.products details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.products ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 0 32px;
+}
+
+.products li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+  border-top: var(--hairline);
+}
+
+.products p {
+  padding: 10px 0 14px;
+  font-weight: 700;
+  border-top: var(--hairline);
+}
+
+.size {
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  font-size: 16px;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.back {
+  padding: 8px var(--pad) 0;
+}
+
+/* The height it takes above the steps: the picture of PackingView leaves it that room. */
+:global(body):has(.back) {
+  --above: 56px;
+}
+
+/* Low windows: the prices must show without scrolling. */
+@media (max-height: 800px) and (min-width: 721px) {
+  .main {
+    gap: 18px;
+    padding-top: 24px;
+  }
+
+  .intro {
+    gap: 10px;
+  }
+
+  .cards:not([data-count='1']) .card {
+    display: grid;
+    grid-template: 1fr / 42% minmax(0, 1fr);
+    gap: 10px 14px;
+    align-items: center;
+    padding: 12px 16px 16px;
+  }
+
+  .cards[data-count='1'] .drawing svg {
+    max-height: 200px;
+  }
+
+  /* From the top: a line more in one card must not move its size down. */
+  .facts {
+    align-self: start;
+    gap: 3px;
+    padding-top: 0;
+  }
+
+  .choose {
+    margin-top: 0;
+  }
+
+  .cards:not([data-count='1']) .choose {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .main {
+    gap: 16px;
+    padding: 20px 20px 24px;
+  }
+
+  .intro {
+    gap: 10px;
+  }
+
+  .lead {
+    font-size: 20px;
+  }
+
+  .cards,
+  .cards[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .card,
+  .cards[data-count='1'] .card {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: center;
+    padding: 10px 10px 12px;
+  }
+
+  .card[data-chosen] {
+    outline-width: 4px;
+  }
+
+  .cards[data-count='1'] .drawing {
+    grid-row: auto;
+  }
+
+  .facts {
+    gap: 3px;
+    padding-top: 0;
+  }
+
+  .summary {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .price {
+    margin-top: 2px;
+    padding-top: 0;
+    font-size: 16px;
+    border: 0;
+  }
+
+  .price strong {
+    font-size: 22px;
+  }
+
+  .choose {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .choose span {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .products details {
+    padding-inline: 14px;
+  }
+
+  .products summary {
+    min-height: 50px;
+    font-size: 18px;
+  }
+}

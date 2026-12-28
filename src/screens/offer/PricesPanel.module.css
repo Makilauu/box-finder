@@ -1,0 +1,158 @@
+.table {
+  width: 100%;
+}
+
+.table th,
+.table td {
+  padding: 4px 8px;
+  vertical-align: middle;
+  border-bottom: var(--hairline);
+}
+
+.table thead th {
+  padding-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 0;
+}
+
+.table th:first-child {
+  padding-left: 18px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 18px;
+  text-align: right;
+}
+
+.table tbody th {
+  width: 38%;
+}
+
+.table tr[data-off] td,
+.table tr[data-off] .size {
+  opacity: 0.72;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.size {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  width: 128px;
+  text-align: right;
+}
+
+.usual {
+  display: block;
+  width: 128px;
+  margin-top: 6px; /* the frame of the field that has the focus */
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.total {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.foot {
+  padding: 6px 18px 12px;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  /* The box and its price on a line, how many it takes and the total on the next. */
+  .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 10px;
+    border-bottom: var(--hairline);
+  }
+
+  /* Only the headings of what one can change. */
+  .table thead tr {
+    padding-block: 8px 0;
+    border: 0;
+  }
+
+  .table thead th:nth-child(n) {
+    padding: 0;
+  }
+
+  .box {
+    gap: 8px;
+  }
+
+  .table thead th:is(:nth-child(2), :nth-child(4)) {
+    display: none;
+  }
+
+  .table tbody th,
+  .table td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  .table tbody th {
+    flex: 1 1 calc(100% - 140px);
+  }
+
+  .table td:nth-child(2) {
+    flex: 1 1 0;
+    order: 2;
+    padding-left: 62px !important; /* the switch and the space after it */
+    font-size: 16px;
+  }
+
+  .table td:nth-child(3) {
+    order: 1;
+  }
+
+  .table td:nth-child(4) {
+    order: 3;
+  }
+
+  .foot {
+    padding-inline: 14px;
+  }
+}
+
+/* The narrowest phones: the size has the whole line, and the price comes below. */
+@media (max-width: 360px) {
+  .table tbody th {
+    flex-basis: 100%;
+  }
+
+  .table td:nth-child(2) {
+    order: 0;
+    padding-left: 0 !important;
+  }
+
+  .table td:nth-child(4) {
+    flex: 1 1 100%;
+  }
+}

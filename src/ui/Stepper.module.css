@@ -1,0 +1,36 @@
+.stepper {
+  display: inline-flex;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.stepper > * {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--paper);
+  border: 0;
+}
+
+.stepper > input {
+  width: max(64px, calc(var(--digits) * 1ch + 24px));
+  font-variant-numeric: tabular-nums;
+  border-inline: var(--rule);
+  border-radius: 0;
+}
+
+.stepper > button:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+.stepper > button:last-child {
+  border-radius: 0 3px 3px 0;
+}
+
+.stepper > button:disabled {
+  color: rgb(26 34 53 / 45%);
+  cursor: not-allowed;
+}

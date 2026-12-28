@@ -1,0 +1,54 @@
+.screen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 64px;
+}
+
+.left {
+  display: flex;
+  flex: 1 1 600px;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 780px;
+  min-width: 0;
+}
+
+.right {
+  flex: 1 1 400px;
+  max-width: 560px;
+  min-width: 0;
+  scroll-margin: 12px;
+}
+
+.lead {
+  font-size: 34px;
+  font-weight: 700;
+  font-stretch: 84%;
+  line-height: 1.15;
+}
+
+@media (min-width: 1180px) and (min-height: 860px) {
+  /* The form stays in sight next to a long list. */
+  .right {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .screen {
+    gap: 24px;
+  }
+
+  .left,
+  .right {
+    flex-basis: 100%;
+    gap: 16px;
+    max-width: none;
+  }
+
+  .lead {
+    font-size: 22px;
+  }
+}

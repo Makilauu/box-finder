@@ -1,0 +1,215 @@
+.controls,
+.waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lead {
+  font-size: 24px;
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+
+.screen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  align-items: flex-start;
+}
+
+.controls {
+  flex: 1 1 380px;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.small {
+  font-size: 16px;
+}
+
+/* A5 is 148 by 210 mm. On screen, the sheet keeps these proportions. */
+.sheet {
+  display: flex;
+  flex: 0 1 560px;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  max-width: 560px;
+  min-height: 794px;
+  padding: 34px 40px;
+  color: #000;
+  background: #fff;
+  border: var(--rule);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  font-size: 26px;
+  font-stretch: 88%;
+  line-height: 1.15;
+  border-bottom: 3px solid #000;
+}
+
+.middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(min-content, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+}
+
+.note {
+  font-weight: 700;
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Half a millimetre per square at least: below that, phones no longer read it once printed. */
+.code svg {
+  width: 100%;
+  min-width: calc(var(--squares) * 0.5mm);
+  height: auto;
+}
+
+.table {
+  width: 100%;
+  border-top: 3px solid #000;
+}
+
+.table th,
+.table td {
+  padding: 7px 10px 7px 0;
+  vertical-align: top;
+  border-bottom: 1px solid #000;
+}
+
+.table thead th {
+  font-size: 15px;
+  font-weight: 500;
+  border: 0;
+}
+
+.table td:nth-child(2) {
+  font-weight: 800;
+}
+
+.product {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.product svg {
+  margin-top: 2px;
+}
+
+.product small {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  border-top: 3px solid #000;
+}
+
+.day {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .controls {
+    flex-basis: 100%;
+    gap: 14px;
+  }
+
+  .lead {
+    font-size: 19px;
+  }
+
+  .sheet {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .line {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 400px) {
+  .table {
+    font-size: 15px;
+  }
+
+  .table th,
+  .table td {
+    padding-right: 6px;
+  }
+
+  /* The pattern above the name: beside it, there is no room left for a whole word. */
+  .product {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .product small {
+    white-space: normal;
+  }
+}
+
+@media print {
+  .controls {
+    display: none;
+  }
+
+  .screen {
+    display: block;
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tr {
+    break-inside: avoid;
+  }
+}

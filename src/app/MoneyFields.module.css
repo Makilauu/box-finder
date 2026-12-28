@@ -1,0 +1,22 @@
+.money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+/* A line of their own, from one edge to the other. */
+@media (max-width: 480px) {
+  .money {
+    flex: 1 1 100%;
+  }
+
+  .money > :last-child {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .money > :last-child select {
+    flex: 1 1 auto;
+  }
+}

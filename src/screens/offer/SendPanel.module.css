@@ -1,0 +1,86 @@
+.why {
+  padding: 12px 18px;
+  font-weight: 700;
+  border-bottom: var(--hairline);
+}
+
+.ways li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 18px;
+}
+
+.ways li + li {
+  border-top: var(--hairline);
+}
+
+.what {
+  flex: 1 1 170px;
+  line-height: 1.25;
+}
+
+.what strong {
+  display: block;
+  font-weight: 800;
+}
+
+.said:not(:empty) {
+  padding: 10px 18px 14px;
+  font-weight: 600;
+  border-top: var(--hairline);
+}
+
+.address {
+  display: block;
+  width: calc(100% - 36px);
+  margin: 0 18px 16px;
+  padding: 8px 10px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.preview {
+  height: min(420px, 52vh);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.preview iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 720px) {
+  .why,
+  .ways li,
+  .said:not(:empty) {
+    padding-inline: 14px;
+  }
+
+  .address {
+    width: calc(100% - 28px);
+    margin-inline: 14px;
+  }
+
+  .what {
+    flex-basis: 100%;
+  }
+
+  .actions {
+    margin: 2px 0 4px;
+  }
+}
+
+/* Under the text when there is no room next to it, but always together. */
+@media (min-width: 721px) {
+  .actions {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}

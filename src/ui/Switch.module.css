@@ -1,0 +1,42 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.track {
+  display: block;
+  width: 54px;
+  height: 30px;
+  padding: 3px;
+  background: var(--paper);
+  border: var(--rule);
+  border-radius: 15px;
+}
+
+.knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: transform 120ms;
+}
+
+.switch[aria-checked='true'] .track {
+  background: var(--ink);
+}
+
+.switch[aria-checked='true'] .knob {
+  background: var(--paper);
+  transform: translateX(24px);
+}
+
+@media (forced-colors: active) {
+  .switch[aria-checked='true'] .knob {
+    background: Highlight;
+  }
+}

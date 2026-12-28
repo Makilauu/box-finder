@@ -1,0 +1,9 @@
+.notices {
+  display: grid;
+  gap: 12px;
+  padding: 16px var(--pad) 0;
+}
+
+.notices:empty {
+  display: none;
+}

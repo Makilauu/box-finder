@@ -1,0 +1,6 @@
+/* Dashes, as for the place of a product in a box: nothing there yet. */
+.free {
+  opacity: 0.55;
+  stroke-width: 2.5;
+  stroke-dasharray: 11 9;
+}

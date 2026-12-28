@@ -1,0 +1,88 @@
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+  width: 100%;
+}
+
+.head h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.head > :last-child:not(p) {
+  margin-left: auto;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.list li {
+  display: flex;
+  min-width: 0;
+}
+
+.list button {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 18px 11px;
+  line-height: 1.25;
+  text-align: left;
+  background: transparent;
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+.list button:hover {
+  background: rgb(255 255 255 / 35%);
+}
+
+.list button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.last {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.last > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    gap: 10px;
+  }
+
+  .list button {
+    padding: 12px 12px 9px;
+  }
+}

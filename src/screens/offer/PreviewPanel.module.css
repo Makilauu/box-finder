@@ -1,0 +1,50 @@
+.empty {
+  padding: 18px;
+  font-weight: 600;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 10px 8px;
+}
+
+.list li + li {
+  border-top: var(--hairline);
+}
+
+.drawing {
+  flex: 0 1 216px;
+  width: 216px;
+  min-width: 0;
+}
+
+.facts {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.facts strong {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.name {
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .list li {
+    padding: 8px 12px 10px 6px;
+  }
+
+  .drawing {
+    flex-basis: 38%;
+  }
+}

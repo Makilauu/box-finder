@@ -1,0 +1,25 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* The mark measures the room it is given. */
+.screen > :not(p, a) {
+  width: 100%;
+}
+
+.text {
+  max-width: 30em;
+  font-size: 24px;
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+
+@media (max-width: 720px) {
+  .text {
+    font-size: 19px;
+  }
+}

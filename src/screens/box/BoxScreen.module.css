@@ -1,0 +1,126 @@
+.screen {
+  display: grid;
+  grid-template:
+    'says view' auto
+    'content view' 1fr
+    'others others' auto / minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 20px 48px;
+  align-content: start;
+}
+
+.says {
+  display: flex;
+  grid-area: says;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+}
+
+.reference {
+  min-width: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  font-size: 34px;
+  font-weight: 700;
+  font-stretch: 84%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.leaner {
+  font-size: 20px;
+}
+
+.content {
+  grid-area: content;
+  align-self: start;
+}
+
+.view {
+  grid-area: view;
+  height: 100%;
+  max-height: 640px;
+}
+
+.others {
+  grid-area: others;
+}
+
+.phone,
+.bar {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .screen {
+    grid-template:
+      'says' auto
+      'view' minmax(340px, 48vh)
+      'content' auto
+      'others' auto
+      'phone' auto
+      'bar' auto / minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .view {
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .says {
+    gap: 8px;
+  }
+
+  .screen {
+    padding-bottom: 0;
+  }
+
+  .reference {
+    font-size: 17px;
+  }
+
+  .lead {
+    font-size: 21px;
+  }
+
+  .leaner {
+    font-size: 17px;
+  }
+
+  .phone {
+    display: block;
+    grid-area: phone;
+  }
+
+  /* The next thing to do is always under the thumb. */
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    grid-area: bar;
+    gap: 10px;
+    margin: 0 -20px;
+    padding: 10px 20px max(12px, env(safe-area-inset-bottom));
+    background: var(--flutes), var(--kraft);
+    border-top: var(--rule);
+  }
+
+  .bar > * {
+    flex: 1 1 0;
+    min-height: 54px;
+    padding: 6px 10px;
+  }
+}

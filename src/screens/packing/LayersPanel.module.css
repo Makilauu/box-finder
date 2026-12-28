@@ -1,0 +1,72 @@
+.panel > :first-child {
+  min-height: 48px;
+  border: 0;
+}
+
+.panel h2 {
+  font-size: 19px;
+}
+
+.layers {
+  display: grid;
+  gap: 12px;
+  padding: 0 18px 16px;
+}
+
+.layers button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+}
+
+.layers svg {
+  /* As wide as the drawing, not as the panel: white around the floor would look like a product. */
+  align-self: flex-start;
+  width: auto;
+  max-width: calc(100% - 10px);
+  height: auto;
+  max-height: 24vh;
+  margin: 5px;
+  outline: 2px solid var(--ink);
+}
+
+.layers [aria-current] svg {
+  outline-width: 6px;
+}
+
+.layers [aria-current] span {
+  font-weight: 800;
+}
+
+/* Low windows: three layers, and "Next" still in sight. */
+@media (min-width: 1100px) and (max-height: 820px) {
+  .layers svg {
+    max-height: 14vh;
+  }
+}
+
+@media (max-width: 1099px) {
+  .layers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .layers {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

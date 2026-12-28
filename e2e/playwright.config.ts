@@ -1,26 +1,32 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// E2E runs against a locally-served production build (the fixed code).
+/** The built app, as visitors get it: `npm run build` first. BASE_URL tests the one of a real web server instead. */
+const { BASE_URL } = process.env;
+
 export default defineConfig({
   testDir: '.',
-  timeout: 60_000,
-  fullyParallel: false,
-  retries: 0,
+  outputDir: '../test-results',
+  // The 3D without a graphics card keeps a small computer busy.
+  timeout: 90_000,
+  expect: { timeout: 15_000 },
+  fullyParallel: true,
+  workers: 2,
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:5055',
-    headless: true,
-    screenshot: 'only-on-failure',
+    ...devices['Desktop Chrome'],
+    baseURL: BASE_URL ?? 'http://localhost:5055',
+    viewport: { width: 1366, height: 768 },
+    locale: 'en-GB',
     trace: 'retain-on-failure',
-    // Software WebGL so three.js renders in headless Chromium.
-    launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+    // 3D without a graphics card.
+    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'npx serve -s build_verify -l 5055',
+  webServer: BASE_URL ? undefined : {
+    command: 'npm run preview',
     cwd: '..',
     url: 'http://localhost:5055',
-    reuseExistingServer: true,
-    timeout: 60_000,
+    reuseExistingServer: !process.env.CI,
   },
 });
