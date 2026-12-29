@@ -83,7 +83,7 @@ export const PackingCanvas = (props: Props) => {
     scene.current?.show(latest.current.start);
   }, [content]);
 
-  useEffect(() => scene.current?.setLabels(frontLabel, backLabel), [frontLabel, backLabel]);
+  useEffect(() => { scene.current?.setLabels(frontLabel, backLabel); }, [frontLabel, backLabel]);
 
   return <div ref={frame} className={styles.frame} role="img" aria-label={label} />;
 };

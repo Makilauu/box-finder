@@ -12,6 +12,9 @@ updates:
       # The types follow the oldest Node the project runs on, not the newest.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # Vitest 5 asks for Node 22: it waits until the project leaves Node 20.
+      - dependency-name: vitest
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

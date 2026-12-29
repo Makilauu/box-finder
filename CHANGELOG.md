@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (December 2026)
+
+- Fixed: in recent versions of Chrome, the page stopped as soon as one went from one screen to another.
+- The tests in a real browser now run in a Chrome as recent as the one people have.
+
 ## 2.0.0 (December 2026)
 
 Everything has been written again: the calculation, the screens and the links. Boxes, settings and links from version 1

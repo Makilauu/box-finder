@@ -19,7 +19,8 @@ export const Page = ({ title, actions, children, className }: Props) => {
   useEffect(() => {
     document.title = `${title} | Box Finder`;
   }, [title]);
-  useEffect(() => window.scrollTo(0, 0), []);
+  // In braces: what scrollTo answers must not reach React, which would take it for a clean-up and stop the page.
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   useFocusOnTitle(main);
   return (
     <>
