@@ -28,7 +28,7 @@
     "deploy": "scripts/deploy.sh"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/archivo": "^6.0.1",
     "fflate": "^0.8.4",
     "papaparse": "^5.7.2",
     "pdfmake": "^0.3.16",
@@ -51,7 +51,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "axe-core": "^4.14.1",
     "happy-dom": "^21.0.4",
-    "oxlint": "^1.99.0",
+    "oxlint": "^1.100.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^4.1.12"
